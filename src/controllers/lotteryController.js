@@ -155,15 +155,18 @@ exports.getParticipants = async (req, res) => {
 exports.getParticipantNames = async (req, res) => {
   try {
     const { roundId } = req.params;
-    console.log("Fetching participant names for round:", roundId);
-    const names = await contract.getParticipantNames(roundId);
-    console.log("Participant Names:", names);
+
+    const names = await contract.getParticipantNames(
+      parseInt(roundId)
+    );
+
     res.status(200).json({
       success: true,
       names,
     });
   } catch (error) {
-    console.error("Error fetching participant names:", error);
+    console.error(error);
+
     res.status(500).json({
       success: false,
       message: error.reason || error.message,
